@@ -19,9 +19,12 @@ Q: Est-ce que je peux le laver en machine ?
 A: D'après la fiche, non : « Lavage à la main uniquement, à l'eau froide, ne pas sécher en machine. »
 ```
 
-One model per language (English, French), **3.9 MB** each, downloaded once from Hugging Face and checked against its
-SHA-256. WebAssembly engine, on one CPU core: about 0.3 s for a short page (250 tokens), 1.2 s for a page read in full
-(930 tokens).
+One model per language (English, French), **3.9 MB** each. **This package is the runtime alone**: it downloads the
+model of the language you ask for from Hugging Face (a pinned commit) and checks its SHA-256. If you just want it to
+work, install [`@aparte/product-reader-en`](https://www.npmjs.com/package/@aparte/product-reader-en) or
+[`@aparte/product-reader-fr`](https://www.npmjs.com/package/@aparte/product-reader-fr) instead: same runtime, the model
+bundled, no download. WebAssembly engine, on one CPU core: about 0.3 s for a short page (250 tokens), 1.2 s for a page
+read in full (930 tokens).
 
 ## Install
 
@@ -102,8 +105,10 @@ The answer is a plain object: it crosses `postMessage` as it is. Bundlers such a
 
 ### Options
 
-- `loadReader({ model })`: pass the `.bin` bytes yourself (self-hosting, bundling, offline). `url` downloads from
-  elsewhere. The hash is checked unless `verify: false` (for a model of your own).
+- `loadReader({ language, url })` or `loadReader({ language, model })`: the model from where you serve it, or its
+  `.bin` bytes; `createReader(bytes, language)` does the same from bytes you already have. The hash is checked unless
+  `verify: false` (for a model of your own). The model packages carry the files: `@aparte/product-reader-en/model`,
+  `@aparte/product-reader-fr/model`.
 - `reader.ask(page, question, { threshold, verdictThreshold })`: answer more often (lower `threshold`, more invented
   answers) or less often; say yes or no more or less readily.
 - `loadReader({ wasm: false })`: plain JavaScript engine, much slower (for environments without WebAssembly).
@@ -131,8 +136,9 @@ On such texts of 4,500 to 10,000 characters: 39 % correct in English, 34 % in Fr
 
 ## Files and models
 
-The models are on Hugging Face: [apartejs/aparte-product-reader](https://huggingface.co/apartejs/aparte-product-reader)
-(`product-reader-v1-en.bin`, `product-reader-v1-fr.bin`, with the parity references). 11.7 M parameters, body in 2
+The models are on Hugging Face, [apartejs/aparte-product-reader](https://huggingface.co/apartejs/aparte-product-reader)
+(`product-reader-v1-en.bin`, `product-reader-v1-fr.bin`, with the parity references), and bundled in
+`@aparte/product-reader-en` and `@aparte/product-reader-fr`. 11.7 M parameters, body in 2
 bits, word table in 4 bits.
 
 ## License

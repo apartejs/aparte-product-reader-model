@@ -1,12 +1,13 @@
 // Parity with the reference model (PyTorch, float32): same answers on the questions of references.jsonl
 // (invented product pages; published on Hugging Face next to the models).
-//   node test/equality.mjs <folder with product-reader-v1-*.bin> <references.jsonl>
+//   node test/equality.mjs <references.jsonl> [folder with product-reader-v1-*.bin; default: the model packages beside this one]
 // For every question: answered or not, same passage, same quote, same verdict and choice, confidence and choice probabilities within 1e-3. The WebAssembly engine on every question, the plain JS engine on the first 10.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadReader, MODELS } from "../src/index.js";
 
-const [dir, refsPath] = process.argv.slice(2);
+const [refsPath, dir] = process.argv.slice(2);
+const modelFile = (language) => dir ? join(dir, MODELS[language].file) : new URL(`../../product-reader-${language}/model/${MODELS[language].file}`, import.meta.url);
 const refs = readFileSync(refsPath, "utf8").trim().split("\n").map((l) => JSON.parse(l));
 const TOL = 1e-3;
 let failures = 0, checked = 0;
@@ -39,7 +40,7 @@ function compare(ref, got, engine) {
 for (const language of Object.keys(MODELS)) {
   const mine = refs.filter((r) => r.language === language);
   if (!mine.length) continue;
-  const bytes = readFileSync(join(dir, MODELS[language].file));
+  const bytes = readFileSync(modelFile(language));
   const wasm = await loadReader({ language, model: bytes });
   const plain = await loadReader({ language, model: bytes, wasm: false });
   const t0 = performance.now();

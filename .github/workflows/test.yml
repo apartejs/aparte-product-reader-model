@@ -16,7 +16,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
   equality:
-    # the models and the references (questions on invented product pages) live on Hugging Face
+    # the models ship in packages/product-reader-{en,fr}; Hugging Face holds the same files and the references
+    # (questions on invented product pages, with the reference model's answers)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +29,8 @@ jobs:
           for f in product-reader-v1-en.bin product-reader-v1-fr.bin references.jsonl; do
             curl -fsSL -o hf/$f https://huggingface.co/apartejs/aparte-product-reader/resolve/467fd9be4912190fead37cdd689555deb7cf7c8b/$f
           done
-      - run: node packages/product-reader/test/equality.mjs hf hf/references.jsonl
-      - run: npm test
-        env:
-          PRODUCT_READER_MODELS: hf
+      - name: the bundled models are Hugging Face's
+        run: |
+          cmp hf/product-reader-v1-en.bin packages/product-reader-en/model/product-reader-v1-en.bin
+          cmp hf/product-reader-v1-fr.bin packages/product-reader-fr/model/product-reader-v1-fr.bin
+      - run: node packages/product-reader/test/equality.mjs hf/references.jsonl

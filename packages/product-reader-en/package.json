@@ -1,0 +1,49 @@
+{
+  "name": "@aparte/product-reader-en",
+  "version": "1.0.0",
+  "description": "aparte-product-reader with the English model bundled: answers a shopper's question by quoting the product page, says yes or no when sure, stays silent when the page does not say. 3.9 MB, in the browser or Node, no API call",
+  "license": "MIT",
+  "homepage": "https://apartejs.dev/models/product-reader/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apartejs/aparte-product-reader-model.git",
+    "directory": "packages/product-reader-en"
+  },
+  "bugs": "https://github.com/apartejs/aparte-product-reader-model/issues",
+  "keywords": [
+    "question-answering",
+    "product-page",
+    "e-commerce",
+    "shopping-assistant",
+    "faq",
+    "on-device",
+    "browser",
+    "webassembly",
+    "offline",
+    "aparte",
+    "english"
+  ],
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "node": "./src/index.node.js",
+      "default": "./src/index.js"
+    },
+    "./model": "./model/product-reader-v1-en.bin"
+  },
+  "files": [
+    "src",
+    "model",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  }
+}

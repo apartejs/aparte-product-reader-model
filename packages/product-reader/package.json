@@ -1,6 +1,6 @@
 {
   "name": "@aparte/product-reader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Answers a shopper's question from the product page, in the browser: finds the sentence that answers, says yes or no when sure, stays silent when the page does not say. 3.9 MB model, no API call",
   "license": "MIT",
   "homepage": "https://huggingface.co/apartejs/aparte-product-reader",

@@ -14,7 +14,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test packages/*/test/*.test.mjs"
+    "test": "node --test packages/*/test/*.test.mjs",
+    "sync-runtime": "node scripts/sync-runtime.mjs"
   },
   "workspaces": [
     "packages/*"
