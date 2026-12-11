@@ -1,0 +1,22 @@
+{
+  "name": "aparte-product-reader-model",
+  "private": true,
+  "description": "aparte-product-reader: answers a shopper's question from the product page, in the browser, with no API call",
+  "license": "MIT",
+  "homepage": "https://huggingface.co/apartejs/aparte-product-reader",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apartejs/aparte-product-reader-model.git"
+  },
+  "bugs": "https://github.com/apartejs/aparte-product-reader-model/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test packages/*/test/*.test.mjs"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}

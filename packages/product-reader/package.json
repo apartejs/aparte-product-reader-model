@@ -1,0 +1,45 @@
+{
+  "name": "@aparte/product-reader",
+  "version": "1.0.0",
+  "description": "Answers a shopper's question from the product page, in the browser: finds the sentence that answers, says yes or no when sure, stays silent when the page does not say. 3.9 MB model, no API call",
+  "license": "MIT",
+  "homepage": "https://huggingface.co/apartejs/aparte-product-reader",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apartejs/aparte-product-reader-model.git",
+    "directory": "packages/product-reader"
+  },
+  "bugs": "https://github.com/apartejs/aparte-product-reader-model/issues",
+  "keywords": [
+    "question-answering",
+    "product-page",
+    "e-commerce",
+    "shopping-assistant",
+    "faq",
+    "on-device",
+    "browser",
+    "webassembly",
+    "offline",
+    "aparte"
+  ],
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  }
+}

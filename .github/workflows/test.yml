@@ -1,0 +1,34 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+  equality:
+    # the models and the references (questions on invented product pages) live on Hugging Face
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir hf
+          for f in product-reader-v1-en.bin product-reader-v1-fr.bin references.jsonl; do
+            curl -fsSL -o hf/$f https://huggingface.co/apartejs/aparte-product-reader/resolve/467fd9be4912190fead37cdd689555deb7cf7c8b/$f
+          done
+      - run: node packages/product-reader/test/equality.mjs hf hf/references.jsonl
+      - run: npm test
+        env:
+          PRODUCT_READER_MODELS: hf
